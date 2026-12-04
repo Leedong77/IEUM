@@ -7,11 +7,11 @@
 - 인원: 6명 (모듈별로 서버 담당을 나누고, 화면은 프론트 2명이 맡음)
 - 팀 작업은 팀장 계정의 저장소(`fds213/Spring_Project_1`)에서 PR로 진행했고, 이 저장소는 그 기록을 옮겨 온 사본입니다.
 
-<!-- 화면 캡처: docs/images 폴더에 넣고 아래 주석을 풀면 됩니다
-![공지 게시판](docs/images/notice.png)
-![일정](docs/images/schedule.png)
-![공통 지도](docs/images/map.png)
--->
+| 공지 게시판 (본인 담당) | 일정 (본인 담당) |
+|---|---|
+| ![공지 게시판](docs/images/notice.png) | ![일정](docs/images/schedule.png) |
+
+> 팀 시연 영상(`docs/9. 발표자료 및 시연영상`)에서 뽑은 화면입니다. 업체·직원은 시연용 가짜 자료입니다.
 
 ## 주요 기능
 
