@@ -58,10 +58,10 @@
 
 | 기능 | 한 일 | 주요 파일 |
 |---|---|---|
-| 공지 게시판 | 공지·댓글·첨부 API, 작성·수정·삭제는 업체 관리자·인사 담당만 | `BoardController`, `NoticeService`, `NoticeMapper.xml` |
+| 공지 게시판 | 공지와 첨부파일 관리, 댓글 등록·삭제 API. 공지 작성·수정·삭제는 업체 관리자와 인사 담당자만 할 수 있습니다. 공지를 볼 수 있는 직원은 댓글을 달 수 있고, 댓글 작성자와 업체 관리자·인사 담당자는 댓글을 삭제할 수 있습니다. | `BoardController`, `NoticeService`, `NoticeMapper.xml` |
 | 일정 | 개인·부서·전사 일정 조회·등록·수정·삭제, 부서 일정 권한, 휴가가 최종 승인되면 결재 모듈이 부르는 휴가 일정 만들기(`addLeaveEvents`) | `ScheduleController`, `ScheduleService`, `ScheduleMapper.xml` |
 | 공통 지도 | 카카오 지도 주소·장소 검색, 마커 등록(직원 누구나)·수정·삭제(관리자·인사) | `WorkMapController`, `WorkMapService`, `WorkMapMapper.xml` |
-| 테스트 | 다른 업체의 공지·일정 번호로 열기·수정·삭제하면 404이고 아무것도 바뀌지 않는지 확인 | `NoticeCompanyIsolationTest`, `ScheduleCompanyIsolationTest` |
+| 테스트 | 가짜 DAO를 사용해 다른 업체의 공지·일정에 대한 조회·수정·삭제 요청이 404로 거절되고 데이터가 바뀌지 않는지 확인 | `NoticeCompanyIsolationTest`, `ScheduleCompanyIsolationTest` |
 
 팀에서 Claude Code를 쓰기로 해서 제 코드도 대부분 AI가 먼저 만들었습니다. 팀원별 AI 사용 비율은 [`docs/11. 팀원 별 AI 사용 비율`](docs/11.%20팀원%20별%20AI%20사용%20비율/)에 그대로 적어 냈습니다. 만든 코드를 읽고 PR 리뷰에서 받은 지적을 고치는 데 시간을 많이 썼습니다.
 
@@ -86,7 +86,9 @@
 응답을 받은 뒤에 보이는 달과 고른 날짜를 바꾸도록 순서를 바꾸고, 요청마다 번호를 붙여 늦게 도착한 예전 응답은 버리게 했습니다.
 
 ### 3. 다른 업체 데이터에 번호로 접근하면
-URL의 공지·일정 번호만 바꿔서 다른 업체의 글을 열거나 지울 수 있으면 안 됩니다. SQL마다 업체 번호 조건을 걸었고, 이게 빠지지 않았는지 JUnit 테스트로 확인합니다. 다른 업체 글은 "권한 없음(403)"이 아니라 "없음(404)"으로 답해서, 그 번호의 글이 있는지도 알 수 없게 했습니다.
+공지와 일정은 로그인한 사용자의 업체 번호를 기준으로 조회합니다. 다른 업체의 자료에 접근하면 해당 번호의 자료가 존재하는지 알 수 없도록 404를 반환합니다.
+
+JUnit 테스트에서는 가짜 DAO로 서비스가 로그인한 사용자의 업체 번호를 전달하고 다른 업체의 요청을 거절하는지 확인합니다. 실제 Oracle에서 실행되는 쿼리의 조건은 [공지 매퍼](src/main/resources/mapper/NoticeMapper.xml)에서 볼 수 있습니다.
 
 ## 실행
 
